@@ -154,6 +154,7 @@ MCP4725_Status_t MCP4725_RawToVoltage(
     float *outVoltageVolts
 );
 
+
 #ifdef __cplusplus
 }
 #endif

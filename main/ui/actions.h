@@ -7,6 +7,9 @@
 extern "C" {
 #endif
 
+extern void action_editar_corrente(lv_event_t * e);
+extern void action_ler_teclado(lv_event_t * e);
+
 #ifdef __cplusplus
 }
 #endif

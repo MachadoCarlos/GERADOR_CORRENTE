@@ -9,8 +9,8 @@ extern "C" {
 #include <stdbool.h>
 #include <stddef.h>
 
-/** @brief Endereco I2C padrao com pinos A0 e A1 em GND */
-#define INA226_I2C_ADDR_DEFAULT         0x40U
+/** @brief Endereco I2C padrao com pinos A0 e A1 em VCC */
+#define INA226_I2C_ADDR_DEFAULT         0x45U
 
 /** @brief Tamanho do frame de escrita de registrador (1 byte endereco + 2 bytes dado) */
 #define INA226_FRAME_SIZE_WRITE         3U

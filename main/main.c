@@ -12,15 +12,19 @@
 #include "esp_lvgl_port.h"
 #include "esp_log.h"
 #include "esp_task_wdt.h" 
+#include "string.h"
 
 #include "ui/ui.h"
 #include "ina226.h"
 #include "mcp4725.h"
+#include "pid_corrente.h"
+
+#include "actions.h"
 
 
 /* Definicoes de hardware do barramento I2C */
 #define I2C0_PORT            I2C_NUM_0
-#define I2C0_SDA             GPIO_NUM_21
+#define I2C0_SDA             GPIO_NUM_27
 #define I2C0_SCL             GPIO_NUM_22
 #define I2C0_FREQ_HZ         400000
 #define I2C0_TIMEOUT_MS      100
@@ -49,18 +53,69 @@
 #define PIN_NUM_TOUCH_CS   33
 
 /* Parametros de hardware do gerador de corrente */
-#define DAC_VREF_VOLTS          5.0f    /* Tensao de alimentacao VDD do MCP4725 */
+#define DAC_VREF_VOLTS          3.3f    /* Tensao de alimentacao VDD do MCP4725 */
 #define DAC_TEST_VOLTS          1.0f    /* Tensao inicial de teste na bancada */
 
-#define INA226_SHUNT_OHMS       100.0f  /* Ajuste para o resistor shunt soldado na placa (ex: 0.1f, 10.0f ou 100.0f) */
+#define INA226_SHUNT_OHMS       26.6f  /* Ajuste para o resistor shunt soldado na placa (ex: 0.1f, 10.0f ou 100.0f) */
 #define INA226_MAX_CURRENT_A    0.005f  /* Fundo de escala de 5 mA (melhora resolucao na faixa de 10 uA a 2 mA) */
 
 static const char *TAG = "MAIN";
 static spi_device_handle_t touch_spi_handle = NULL;
 
 
+void action_editar_corrente(lv_event_t *e) {
+    lv_screen_load(objects.teclado);
+}
 
 
+void action_ler_teclado(lv_event_t *e) {
+    lv_obj_t * obj = lv_event_get_target(e);
+    uint32_t id = lv_btnmatrix_get_selected_btn(obj);
+    const char * txt = lv_btnmatrix_get_btn_text(obj, id);
+    const char * corrente=NULL;
+    ESP_LOGI(TAG,"ID %ld",id);
+    switch (id)
+    {
+    case  0:
+    case  1:
+    case  2:
+    case  3:
+    case  4:
+    case  5:
+    case  6:
+    case  7:
+    case  8:
+    case 10:
+        lvgl_port_lock(10);
+        lv_textarea_add_text(objects.texto_numero,txt);
+        lvgl_port_unlock();
+        break;
+    case  9:
+        /* code */
+        lvgl_port_lock(10);
+        lv_textarea_delete_char(objects.texto_numero);
+        lvgl_port_unlock();
+        break;
+    case  11:
+        /* code */
+        lvgl_port_lock(10);
+        corrente= lv_textarea_get_text(objects.texto_numero);
+        int num = atoi(corrente);
+        if(num>2000){
+            lv_label_set_text(objects.label_valor_corrente_alvo,"2000");
+        }else{
+              lv_label_set_text(objects.label_valor_corrente_alvo,corrente);
+        }      
+        lv_screen_load(objects.main);
+        lvgl_port_unlock();
+        break;
+    
+    default:
+
+        break;
+    }    
+    
+}
 // --- Callback de Leitura Direta e Segura do XPT2046 (Sem erros de polling do IDF v6) ---
 static void my_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
 {
@@ -304,6 +359,25 @@ void app_main(void)
 
     /* 6. Loop simples de leitura de corrente */
     float currentAmps = 0.0f;
+    char stringCorrente[20]; // Buffer to hold the string
+
+    pid_corrente_instancia_t pidCanal1 = {0};
+    pid_corrente_config_t pidCfg = {
+        .kp                   = 0.45f,
+        .ki                   = 14.0f,          /* Equivalente a 0.35 por ciclo em dt = 0.025s */
+        .kd                   = 0.0f,           /* Comece em 0; suba aos poucos apenas se precisar amortecer */
+        .tauFiltroDerivativo  = 0.05f,
+        .periodoAmostragemSeg = 0.025f,         /* 25 ms */
+        .ganhoFeedforward     = 4095.0f / 2500.0f,
+        .bandaMorta           = 0.25f,          /* +/- 0,25 uA */
+        .saidaMinima          = 0.0f,
+        .saidaMaxima          = 4095.0f
+    };
+    PID_Inicializar(&pidCanal1, &pidCfg);
+    PID_DefinirSetpoint(&pidCanal1, 100.0f);    /* Ex: 500 uA */
+    uint16_t codigoDac =0;
+
+  
     
     while (1) {
         INA226_BuildReadPointerFrame(&ina226Handle, INA226_REG_CURRENT);
@@ -318,10 +392,26 @@ void app_main(void)
 
         if (errRead == ESP_OK) {
             INA226_ParseCurrent(&ina226Handle, &currentAmps);
-            ESP_LOGI(TAG, "Corrente INA226: %.3f mA", currentAmps * 1000.0f);
+            currentAmps= currentAmps *  996500.0f;
+                                        
+            ESP_LOGI(TAG, "Corrente INA226: %.1f uA", currentAmps);
+            // Convert float to string with 2 decimal places            
+            snprintf(stringCorrente, sizeof(stringCorrente), "%.1f", currentAmps);
+            
+            lvgl_port_lock(10);
+            lv_label_set_text(objects.label_valor_corrente_lida,stringCorrente);
+            lvgl_port_unlock();
         } else {
             ESP_LOGE(TAG, "Erro leitura INA226: %s", esp_err_to_name(errRead));
         }
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        codigoDac= PID_Calcular(&pidCanal1, currentAmps);
+         MCP4725_BuildEepromWriteFrame(&mcp4725Handle,codigoDac,MCP4725_POWER_NORMAL);
+         esp_err_t errDac = i2c_master_transmit(
+            mcp4725I2c0Handle,
+            mcp4725Handle.txBuffer,
+            mcp4725Handle.txLength,
+            100
+        );
+        vTaskDelay(pdMS_TO_TICKS(25));
     }
 }
