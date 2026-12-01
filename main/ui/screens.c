@@ -91,6 +91,7 @@ void create_screen_main() {
             objects.bnt_10ua = obj;
             lv_obj_set_pos(obj, 11, 119);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar10ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -108,6 +109,7 @@ void create_screen_main() {
             objects.bnt_30ua = obj;
             lv_obj_set_pos(obj, 11, 161);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar30ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -125,6 +127,7 @@ void create_screen_main() {
             objects.bnt_90ua = obj;
             lv_obj_set_pos(obj, 11, 200);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar90ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -142,6 +145,7 @@ void create_screen_main() {
             objects.bnt_100ua = obj;
             lv_obj_set_pos(obj, 117, 119);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar100ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -159,6 +163,7 @@ void create_screen_main() {
             objects.bnt_300ua = obj;
             lv_obj_set_pos(obj, 117, 161);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar300ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -176,6 +181,7 @@ void create_screen_main() {
             objects.bnt_900ua = obj;
             lv_obj_set_pos(obj, 117, 200);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar900ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -193,6 +199,7 @@ void create_screen_main() {
             objects.bnt_1100ua = obj;
             lv_obj_set_pos(obj, 222, 120);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar1100ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -210,6 +217,7 @@ void create_screen_main() {
             objects.bnt_1300ua = obj;
             lv_obj_set_pos(obj, 222, 161);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar1300ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {
@@ -227,6 +235,7 @@ void create_screen_main() {
             objects.bnt_1900ua = obj;
             lv_obj_set_pos(obj, 222, 200);
             lv_obj_set_size(obj, 80, 30);
+            lv_obj_add_event_cb(obj, action_ajustar1900ua, LV_EVENT_PRESSED, (void *)0);
             {
                 lv_obj_t *parent_obj = obj;
                 {

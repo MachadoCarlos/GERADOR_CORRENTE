@@ -131,6 +131,87 @@
       "componentGroups": [],
       "userProperties": [],
       "name": "ler_teclado"
+    },
+    {
+      "objID": "d9f1edff-1cdd-4254-b8c4-e8978f4f230d",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar10ua"
+    },
+    {
+      "objID": "c2d514b0-00c0-4540-d356-96218026b3c9",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar100ua"
+    },
+    {
+      "objID": "c27774fd-bc45-4c8f-ab03-47763f6909ca",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar1100ua"
+    },
+    {
+      "objID": "bbb3a51f-7505-42a3-d359-9ff3ceeef6db",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar30ua"
+    },
+    {
+      "objID": "fb15cc3e-36c4-427e-e9f2-072611c1cca2",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar300ua"
+    },
+    {
+      "objID": "8a0a2b25-cae3-4cf5-ce66-8be9da9951b5",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar1300ua"
+    },
+    {
+      "objID": "ce947b01-1822-422e-fefa-85cbc5b24260",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar90ua"
+    },
+    {
+      "objID": "1f7bebaa-97cf-4966-d305-fdbd5f3a1fba",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar900ua"
+    },
+    {
+      "objID": "05102730-3d0a-466d-af28-8fc7ff658c09",
+      "components": [],
+      "connectionLines": [],
+      "localVariables": [],
+      "componentGroups": [],
+      "userProperties": [],
+      "name": "ajustar1900ua"
     }
   ],
   "userPages": [
@@ -453,7 +534,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "609b8bdf-6dd1-428f-8ea5-c5fbd81a8463",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar10ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_10ua",
               "leftUnit": "px",
               "topUnit": "px",
@@ -544,7 +633,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "2bb318d1-1c17-4d02-e37d-53873be975cd",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar30ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_30ua",
               "leftUnit": "px",
               "topUnit": "px",
@@ -635,7 +732,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "20352d30-863a-42e3-a016-8c38cf53280e",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar90ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_90ua",
               "leftUnit": "px",
               "topUnit": "px",
@@ -726,7 +831,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "3a139862-3d9d-432d-d44c-03f1fd5fe795",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar100ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_100ua",
               "leftUnit": "px",
               "topUnit": "px",
@@ -817,7 +930,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "268b6056-2314-4b79-c807-3fa2ad8d4503",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar300ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_300ua",
               "leftUnit": "px",
               "topUnit": "px",
@@ -908,7 +1029,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "7a79314c-f808-4f30-d036-eac2f3c7706e",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar900ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_900ua",
               "leftUnit": "px",
               "topUnit": "px",
@@ -999,7 +1128,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "a46c8695-f8d6-4af5-def5-fc5deaafdd8b",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar1100ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_1100ua",
               "leftUnit": "px",
               "topUnit": "px",
@@ -1090,7 +1227,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "5236149c-9ce0-47ab-a1a9-03dbd776f12b",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar1300ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_1300ua",
               "leftUnit": "px",
               "topUnit": "px",
@@ -1181,7 +1326,15 @@
                 "childStyles": []
               },
               "timeline": [],
-              "eventHandlers": [],
+              "eventHandlers": [
+                {
+                  "objID": "cd9a5838-d0b2-4190-d5e5-5907c2bf39a7",
+                  "eventName": "PRESSED",
+                  "handlerType": "action",
+                  "action": "ajustar1900ua",
+                  "userData": 0
+                }
+              ],
               "identifier": "bnt_1900ua",
               "leftUnit": "px",
               "topUnit": "px",

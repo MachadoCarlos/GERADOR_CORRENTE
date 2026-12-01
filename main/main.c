@@ -61,9 +61,12 @@
 
 static const char *TAG = "MAIN";
 static spi_device_handle_t touch_spi_handle = NULL;
+static float correnteAlvo=0;
+float correnteMedia=0;
 
 
 void action_editar_corrente(lv_event_t *e) {
+    lv_textarea_set_text(objects.texto_numero,"");
     lv_screen_load(objects.teclado);
 }
 
@@ -103,11 +106,16 @@ void action_ler_teclado(lv_event_t *e) {
         int num = atoi(corrente);
         if(num>2000){
             lv_label_set_text(objects.label_valor_corrente_alvo,"2000");
+            correnteAlvo =2000;
         }else{
-              lv_label_set_text(objects.label_valor_corrente_alvo,corrente);
-        }      
+             lv_label_set_text(objects.label_valor_corrente_alvo,corrente);
+             correnteAlvo =num;
+        }
+              
         lv_screen_load(objects.main);
         lvgl_port_unlock();
+        
+
         break;
     
     default:
@@ -115,6 +123,71 @@ void action_ler_teclado(lv_event_t *e) {
         break;
     }    
     
+}
+
+void action_ajustar10ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"10");
+    correnteAlvo=10;
+    lvgl_port_unlock();
+  
+}
+void action_ajustar100ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"100");
+    correnteAlvo=100;
+    lvgl_port_unlock();
+}
+void action_ajustar1100ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"1100");
+    correnteAlvo=1100;
+    lvgl_port_unlock();
+}
+void action_ajustar30ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"30");
+    correnteAlvo=30;
+    lvgl_port_unlock();
+}
+void action_ajustar300ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"300");
+    correnteAlvo=300;
+    lvgl_port_unlock();
+}
+void action_ajustar1300ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"1300");
+    correnteAlvo=1300;
+    lvgl_port_unlock();
+}
+void action_ajustar90ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"90");
+    correnteAlvo=90;
+    lvgl_port_unlock();
+}
+void action_ajustar900ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"900");
+    correnteAlvo=900;
+    lvgl_port_unlock();
+}
+void action_ajustar1900ua(lv_event_t *e) {
+    // TODO: Implement action ajustar10ua here
+    lvgl_port_lock(10);
+    lv_label_set_text(objects.label_valor_corrente_alvo,"1900");
+    correnteAlvo=1900;
+    lvgl_port_unlock();
 }
 // --- Callback de Leitura Direta e Segura do XPT2046 (Sem erros de polling do IDF v6) ---
 static void my_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
@@ -171,6 +244,11 @@ static void my_touch_read_cb(lv_indev_t *indev, lv_indev_data_t *data)
 
 void app_main(void)
 {
+    const TickType_t periodoMalhaTicks = pdMS_TO_TICKS(25);
+    const uint8_t ciclosParaTela = 30; /* 10 * 25 ms = 250 ms */
+    uint8_t contadorTela = 0;
+    TickType_t ultimoDespertar = xTaskGetTickCount();
+
     // 1. Liga o Backlight
     gpio_set_direction(PIN_NUM_BCKL, GPIO_MODE_OUTPUT);
     gpio_set_level(PIN_NUM_BCKL, 1);
@@ -374,8 +452,9 @@ void app_main(void)
         .saidaMaxima          = 4095.0f
     };
     PID_Inicializar(&pidCanal1, &pidCfg);
-    PID_DefinirSetpoint(&pidCanal1, 100.0f);    /* Ex: 500 uA */
+    PID_DefinirSetpoint(&pidCanal1, 1.0f);    /* Ex: 500 uA */
     uint16_t codigoDac =0;
+    int correnteAjustada=0;
 
   
     
@@ -392,15 +471,23 @@ void app_main(void)
 
         if (errRead == ESP_OK) {
             INA226_ParseCurrent(&ina226Handle, &currentAmps);
-            currentAmps= currentAmps *  996500.0f;
+            currentAmps= currentAmps *  997150.0f;
                                         
             ESP_LOGI(TAG, "Corrente INA226: %.1f uA", currentAmps);
-            // Convert float to string with 2 decimal places            
-            snprintf(stringCorrente, sizeof(stringCorrente), "%.1f", currentAmps);
             
+            correnteMedia=currentAmps+(correnteMedia+correnteMedia);
+            correnteMedia=correnteMedia/3;
+            
+            // Convert float to string with 2 decimal places            
+            snprintf(stringCorrente, sizeof(stringCorrente), "%.1f", correnteMedia);
+          contadorTela++;
+
+          if (contadorTela >= ciclosParaTela) {
+            contadorTela = 0;   
             lvgl_port_lock(10);
             lv_label_set_text(objects.label_valor_corrente_lida,stringCorrente);
             lvgl_port_unlock();
+          }
         } else {
             ESP_LOGE(TAG, "Erro leitura INA226: %s", esp_err_to_name(errRead));
         }
@@ -412,6 +499,11 @@ void app_main(void)
             mcp4725Handle.txLength,
             100
         );
+        if(correnteAlvo != correnteAjustada){
+         PID_DefinirSetpoint(&pidCanal1, correnteAlvo);  
+         correnteAjustada=correnteAlvo;   
+        }
+         
         vTaskDelay(pdMS_TO_TICKS(25));
     }
 }
